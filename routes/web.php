@@ -3,7 +3,10 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\BarangController;
+use App\Http\Controllers\PostController;
 use Illuminate\Support\Facades\Route;
+
+
 
 // 🧑‍💼 Route khusus admin (perlu login dan role admin)
 Route::middleware(['auth', 'admin'])->group(function () {
@@ -29,5 +32,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+
+Route::prefix('api')->group(function () {
+    Route::get('/posts', [PostController::class, 'index']);
+    Route::post('/posts', [PostController::class, 'store']);
+    Route::get('/posts/{id}', [PostController::class, 'show']); // Ganti {post} jadi {id}
+    Route::put('/posts/{id}', [PostController::class, 'update']); // Ganti {post} jadi {id}
+    Route::delete('/posts/{id}', [PostController::class, 'destroy']); // Ganti {post} jadi {id}
+});
+
 
 require __DIR__.'/auth.php';
